@@ -1,0 +1,38 @@
+# ===========================================
+# Netlify Configuration
+# ===========================================
+
+[build]
+  publish    = "."
+  functions  = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Pretty API URLs → Netlify Functions
+[[redirects]]
+  from   = "/api/telegram"
+  to     = "/.netlify/functions/telegram-webhook"
+  status = 200
+  force  = true
+
+[[redirects]]
+  from   = "/api/products"
+  to     = "/.netlify/functions/products"
+  status = 200
+  force  = true
+
+[[redirects]]
+  from   = "/api/image"
+  to     = "/.netlify/functions/image"
+  status = 200
+  force  = true
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options       = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy       = "strict-origin-when-cross-origin"
+    Permissions-Policy    = "geolocation=(), microphone=(), camera=()"
